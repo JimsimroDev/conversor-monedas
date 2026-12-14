@@ -1,4 +1,3 @@
-package com.jimsimrodev.conversorX.modelo;
 
 import com.google.gson.Gson;
 
@@ -26,8 +25,6 @@ public class ApiConversonMoneda {
             API_KEY = properties.getProperty("API_KEY");
             BASE_URL = properties.getProperty("BASE_URL");
 
-            // Imprimir las variables cargadas
-            System.out.println("API Key: " + API_KEY);
         } catch (IOException ex) {
             ex.printStackTrace();
         }
@@ -44,13 +41,13 @@ public class ApiConversonMoneda {
                     .send(request, HttpResponse.BodyHandlers.ofString());
             return new Gson().fromJson(response.body(), Moneda.class);
         } catch (Exception e) {
-            throw new RuntimeException("No se encotro la moneda" + e.getMessage());
+            throw new RuntimeException("No se encontro la moneda" + e.getMessage());
         }
     }
 
-    public Moneda escojerMoneda(String moneda, String moneda1) {
+    public Moneda escojerMoneda(String origen, String destino) {
         URI url = URI
-                .create(BASE_URL + API_KEY + "pair/" + moneda + "/" + moneda1);
+                .create(BASE_URL + API_KEY + "pair/" + origen + "/" + destino);
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(url)
@@ -61,7 +58,7 @@ public class ApiConversonMoneda {
                     .send(request, HttpResponse.BodyHandlers.ofString());
             return new Gson().fromJson(response.body(), Moneda.class);
         } catch (Exception e) {
-            throw new RuntimeException("No se encotro la moneda" + e.getMessage());
+            throw new RuntimeException("No se encontro la moneda" + e.getMessage());
         }
     }
 
