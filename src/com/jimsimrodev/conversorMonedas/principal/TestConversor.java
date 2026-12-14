@@ -1,16 +1,9 @@
+package com.jimsimrodev.conversorMonedas.principal;
 
-import com.jimsimrodev.conversorX.modelo.ConvertidorDeMoneda;
-import com.jimsimrodev.conversorX.modelo.Moneda;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.gui2.ActionListBox;
-import com.googlecode.lanterna.gui2.BasicWindow;
-import com.googlecode.lanterna.gui2.Direction;
-import com.googlecode.lanterna.gui2.LinearLayout;
-import com.googlecode.lanterna.gui2.MultiWindowTextGUI;
-import com.googlecode.lanterna.gui2.Panel;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.jimsimrodev.conversorX.modelo.ApiConversonMoneda;
+
+import com.jimsimrodev.conversorMonedas.modelo.ApiConversonMoneda;
+import com.jimsimrodev.conversorMonedas.modelo.ConvertidorDeMoneda;
+import com.jimsimrodev.conversorMonedas.modelo.Moneda;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -18,7 +11,10 @@ import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class TestConversor {
     private static final String DIVLINE = "+-------+-------+-------+-------+-------+-------+-------+";

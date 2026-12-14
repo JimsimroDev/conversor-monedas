@@ -1,13 +1,12 @@
+package com.jimsimrodev.conversorMonedas.vista;
 
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.Font;
+import com.jimsimrodev.conversorMonedas.modelo.ApiConversonMoneda;
+import com.jimsimrodev.conversorMonedas.modelo.ConvertidorDeMoneda;
+import com.jimsimrodev.conversorMonedas.modelo.Moneda;
 
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
+import javax.swing.*;
+import java.awt.*;
+import java.math.BigDecimal;
 
 public class ConvertButtonPanel extends JPanel {
 
@@ -52,11 +51,11 @@ public class ConvertButtonPanel extends JPanel {
       String destino = targetCurrencyPanel.getSelectedCurrency();
 
       try {
-        double cantidad = cant.realizarConversion(amount.getAmount());
+        BigDecimal cantidad = cant.realizarConversion(amount.getAmount());
 
         Moneda monedaConvertida1 = api.escojerMoneda(origen, destino);
 
-        double total = monedaConvertida1.cantidaMonedas1(cantidad);
+        BigDecimal total = monedaConvertida1.cantidaMonedas1(cantidad);
         resultPanel.setResult("$" + amount.getAmount() + " " + origen + " = " + total + " " + destino);
 
       } catch (Exception ex) {

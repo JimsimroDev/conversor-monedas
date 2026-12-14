@@ -1,4 +1,4 @@
-
+package com.jimsimrodev.conversorMonedas.modelo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -16,8 +16,9 @@ public record Moneda(
         return "\n¡Hecho! Ahora " + cantidad + " " + base_code + " Equivalen a " + total + " " + target_code;
     }
 
-    public Double cantidaMonedas1(double cantidad) {
-        double total = cantidad * Double.parseDouble(conversion_rate);
+    public BigDecimal cantidaMonedas1(BigDecimal cantidad) {
+        BigDecimal tasaConversion = new BigDecimal(conversion_rate);
+        BigDecimal total = cantidad.multiply(tasaConversion).setScale(2,RoundingMode.HALF_UP);
         return total;
     }
 
