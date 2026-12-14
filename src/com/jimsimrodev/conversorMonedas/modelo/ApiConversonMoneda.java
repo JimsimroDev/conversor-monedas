@@ -1,3 +1,4 @@
+package com.jimsimrodev.conversorMonedas.modelo;
 
 import com.google.gson.Gson;
 

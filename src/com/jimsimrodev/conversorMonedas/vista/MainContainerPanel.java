@@ -1,8 +1,9 @@
+package com.jimsimrodev.conversorMonedas.vista;
 
-import java.awt.Color;
-import java.awt.GridBagLayout;
+import com.jimsimrodev.conversorMonedas.modelo.Moneda;
 
-import javax.swing.JPanel;
+import javax.swing.*;
+import java.awt.*;
 
 //Contenedor
 public class MainContainerPanel extends JPanel {

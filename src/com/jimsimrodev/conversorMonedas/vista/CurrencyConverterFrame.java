@@ -1,12 +1,10 @@
+package com.jimsimrodev.conversorMonedas.vista;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
+import com.jimsimrodev.conversorMonedas.modelo.ApiConversonMoneda;
+import com.jimsimrodev.conversorMonedas.modelo.Moneda;
 
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.*;
+import java.awt.*;
 
 public class CurrencyConverterFrame extends JFrame {
 
@@ -33,13 +31,7 @@ public class CurrencyConverterFrame extends JFrame {
     ApiConversonMoneda api = new ApiConversonMoneda();
     Moneda moneda = api.mostrarCodigosAdminitod();
 
-    try {
-      UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
-    } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
-        | UnsupportedLookAndFeelException e) {
-      System.out.println("Look and feel error: " + e);
-      e.printStackTrace();
-    }
+
 
     SwingUtilities.invokeLater(new Runnable() {
       @Override

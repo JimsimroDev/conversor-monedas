@@ -1,12 +1,10 @@
+package com.jimsimrodev.conversorMonedas.vista;
 
-import java.awt.Color;
-import java.awt.Dimension;
+import com.jimsimrodev.conversorMonedas.modelo.Moneda;
 
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
+import javax.swing.*;
 import javax.swing.border.LineBorder;
+import java.awt.*;
 
 public class ConverterCardPanel extends JPanel {
 

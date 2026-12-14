@@ -1,11 +1,9 @@
+package com.jimsimrodev.conversorMonedas.vista;
 
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
+import com.jimsimrodev.conversorMonedas.modelo.Moneda;
 
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
+import javax.swing.*;
+import java.awt.*;
 
 //Panel de monedas
 public class CurrencySelectionPanel extends JPanel {
