@@ -1,3 +1,2 @@
 Manifest-Version: 1.0
-Main-Class: com.jimsimrodev.conversorX.principal.TestConversor
-
+Main-Class: com.jimsimrodev.conversorMonedas.vista.CurrencyConverterFrame

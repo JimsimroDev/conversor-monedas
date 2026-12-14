@@ -1,32 +1,22 @@
-### IntelliJ IDEA ###
+# IDE y herramientas
+.idea/
+*.iml
+.vscode/
+.atl/
+
+# Entorno y secretos
+.env
+
+# Compilados y artefactos
 out/
 build/
-!**/src/main/**/out/
-!**/src/test/**/out/
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
 bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+target/
+*.class
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# Paquetes y backups
+*.zip
 
-### env
-.env
-### VS Code ###
-.vscode/
-
-### Mac OS ###
+# Sistema operativo
 .DS_Store
+Thumbs.db
