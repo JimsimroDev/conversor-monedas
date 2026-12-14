@@ -1,12 +1,21 @@
-package com.jimsimrodev.conversorX.principal;
 
 import com.jimsimrodev.conversorX.modelo.ConvertidorDeMoneda;
 import com.jimsimrodev.conversorX.modelo.Moneda;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.gui2.ActionListBox;
+import com.googlecode.lanterna.gui2.BasicWindow;
+import com.googlecode.lanterna.gui2.Direction;
+import com.googlecode.lanterna.gui2.LinearLayout;
+import com.googlecode.lanterna.gui2.MultiWindowTextGUI;
+import com.googlecode.lanterna.gui2.Panel;
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.jimsimrodev.conversorX.modelo.ApiConversonMoneda;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
@@ -17,7 +26,7 @@ public class TestConversor {
     public void titulo() {
         StringBuilder menu = new StringBuilder();
         String titulo = "CONVERSOR DE MONEDA";
-        menu.append("|   1   | dolar americano USD a peso colombiano COP     |\n");
+        menu.append("|   1   | Convertir una cantidad entre monedas     |\n");
         menu.append("|   2   | peso colombiano COP a dolar americano USD     |\n");
         menu.append("|   3   | peso boliviano BOB a Real brasileño BRL       |\n");
         menu.append("|   4   | Consultar tu Historial de busqueda            |\n");
@@ -64,7 +73,7 @@ public class TestConversor {
         String COP = "COP";
         String BOB = "BOB";
         String BRL = "BRL";
-        double cantidad = 0;
+        BigDecimal cantidad;
 
         Map<String, String> historialDeConversiones = new HashMap<>();
         List<Moneda> historialDeMonedas = new ArrayList<>();
@@ -76,16 +85,47 @@ public class TestConversor {
 
                 switch (opcion) {
                     case "1" -> {
-                        cantidad = cant.realizarConversion(in);
-                        System.out.println(conversorModeda.mostrarCodigosAdminitod());
-                        Moneda monedaConvertida = conversorModeda.escojerMoneda(USD, COP);
-                        capturarFehcaHora();
+                        Moneda codeMoneda = conversorModeda.mostrarCodigosAdminitod();
 
-                        System.out.println(monedaConvertida.toString());
+                        int seleccion = 0;
+
+                        List<String> monedas = codeMoneda.codes();
+                        int size = monedas.size();
+
+                        IO.print("Ingresa cantidad a convertir (Número) > \n");
+                        cantidad = cant.realizarConversion(in);
+
+                        for (int i = 0; i < size; i++) {
+                            IO.println((i + 1) + ". " + monedas.get(i));
+                        }
+                        IO.print("Selecionar la mondeda de origen (numero) > \n");
+                        String origen = in.readLine();
+                        String monedaSeleccionada = codeMoneda.codes().get(seleccion);
+                        System.out.println("Seleccionaste: " + monedaSeleccionada);
+
+                        for (int i = 0; i < size; i++) {
+                            IO.println((i + 1) + ". " + monedas.get(i));
+                        }
+
+                        IO.print("Selecionar la mondeda de origen (numero) > \n");
+                        String destino = in.readLine();
+
+                        Moneda monedaConvertida = conversorModeda.escojerMoneda(origen, destino);
                         System.out.println(monedaConvertida.cantidaMonedas(cantidad));
 
-                        historialDeConversiones.put(monedaConvertida.cantidaMonedas(cantidad), capturarFehcaHora());
-                        historialDeMonedas.add(monedaConvertida);
+                        /*
+                         * cantidad = cant.realizarConversion(in);
+                         * System.out.println(conversorModeda.mostrarCodigosAdminitod());
+                         * Moneda monedaConvertida = conversorModeda.escojerMoneda(USD, COP);
+                         * capturarFehcaHora();
+                         * 
+                         * System.out.println(monedaConvertida.toString());
+                         * System.out.println(monedaConvertida.cantidaMonedas(cantidad));
+                         * 
+                         * historialDeConversiones.put(monedaConvertida.cantidaMonedas(cantidad),
+                         * capturarFehcaHora());
+                         * historialDeMonedas.add(monedaConvertida);
+                         */
                         break;
                     }
                     case "2" -> {
@@ -127,6 +167,8 @@ public class TestConversor {
                         break;
                     }
                     case "6" -> {
+                        Moneda codeMoneda = conversorModeda.mostrarCodigosAdminitod();
+                        codeMoneda.codes();
                         System.out.println("Ingrese la el codigo de la moneda que quiere convertir");
                         String moneda = in.readLine();
                         System.out.println("Ingrese la el codigo de la moneda a la que quiere convertir");
@@ -139,9 +181,11 @@ public class TestConversor {
                         System.out.println(monedaConvertida.toString());
                         System.out.println(monedaConvertida.cantidaMonedas(cantidad));
 
-                        historialDeConversiones.put(monedaConvertida.cantidaMonedas(cantidad), capturarFehcaHora());
+                        historialDeConversiones.put(monedaConvertida.cantidaMonedas(cantidad),
+                                capturarFehcaHora());
                         historialDeMonedas.add(monedaConvertida);
                         break;
+
                     }
                     case "7" -> {
                         System.out.print("👌");
